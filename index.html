@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine 💌</title>
+
+  <style>
+    body {
+      background: #ffeef2;
+      font-family: "Courier New", monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .window {
+      background: #ffd6e8;
+      border: 4px solid #ff8fb1;
+      padding: 25px;
+      width: 340px;
+      text-align: center;
+      display: none;
+      position: relative;
+      z-index: 2;
+    }
+
+    .window.active {
+      display: block;
+    }
+
+    h1 {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    button {
+      background: #fff;
+      border: 2px solid #ff8fb1;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-family: inherit;
+      position: relative;
+    }
+
+    button:hover {
+      background: #ffeef2;
+    }
+
+    /* 💕 PULSERENDE JA */
+    .yes-btn {
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    /* 😈 NEI */
+    #noBtn {
+      position: absolute;
+    }
+
+    /* 🎉 VANLIG KONFETTI */
+    .confetti {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      top: -10px;
+      animation: fall linear forwards;
+      z-index: 1;
+    }
+
+    /* ❤️ HJERTE-KONFETTI */
+    .heart {
+      position: fixed;
+      width: 14px;
+      height: 14px;
+      background: #ff8fb1;
+      transform: rotate(45deg);
+      animation: fall linear forwards;
+      z-index: 1;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: #ff8fb1;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -7px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -7px;
+      top: 0;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* ⏳ COUNTDOWN */
+    .countdown {
+      margin-top: 15px;
+      font-size: 14px;
+      background: #fff;
+      padding: 10px;
+      border: 2px dashed #ff8fb1;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🔊 LYD -->
+  <audio id="noSound">
+    <source src="https://www.soundjay.com/buttons/sounds/button-10.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Slide 1 -->
+  <div class="window active" id="slide1">
+    <h1>Vil du bli med meg på en Valentine-date når du kommer hjem? 💌</h1>
+    <div class="buttons">
+      <button class="yes-btn" onclick="goToMenu()">Ja 💕</button>
+      <button id="noBtn" onmouseover="moveNo()" onclick="playNoSound()">Nei</button>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="window" id="slide2">
+    <h1>Hva har du mest lyst til at vi skal gjøre sammen? 💖</h1>
+    <div class="buttons">
+      <button onclick="chooseDate('Filmkveld med god snacks 🎬🍿')">Filmkveld 🎬🍿</button>
+      <button onclick="chooseDate('Ferdig hjemmelaga middag 🍝')">Middag 🍝</button>
+      <button onclick="chooseDate('Mini-lan 🎶')">Mini-lan 🎶</button>
+      <button onclick="chooseDate('Mystery-date (jeg bestemmer) 💕')">Mystery 💕</button>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="window" id="slide3">
+    <h1>Yay 💕</h1>
+    <p>
+      Jeg gleder meg til du kommer hjem. 🥰<br>
+      Nå er det bare å telle ned…
+    </p>
+
+    <div class="countdown" id="countdown"></div>
+  </div>
+
+  <script>
+    function goToMenu() {
+      launchConfetti();
+      document.getElementById("slide1").classList.remove("active");
+      document.getElementById("slide2").classList.add("active");
+    }
+
+    function moveNo() {
+      const btn = document.getElementById("noBtn");
+      const x = Math.random() * 220 - 110;
+      const y = Math.random() * 120 - 60;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function playNoSound() {
+      const sound = document.getElementById("noSound");
+      sound.currentTime = 0;
+      sound.play();
+      moveNo();
+    }
+
+    function launchConfetti() {
+      for (let i = 0; i < 50; i++) {
+        const c = document.createElement("div");
+        c.classList.add("confetti");
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.backgroundColor =
+          ["#ff8fb1", "#ffd6e8", "#fff"][Math.floor(Math.random() * 3)];
+        c.style.animationDuration = Math.random() * 2 + 2 + "s";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4000);
+      }
+    }
+
+    function launchHearts() {
+      for (let i = 0; i < 60; i++) {
+        const h = document.createElement("div");
+        h.classList.add("heart");
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.animationDuration = Math.random() * 2 + 3 + "s";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 5000);
+      }
+    }
+
+    function chooseDate(choice) {
+      fetch("https://docs.google.com/forms/d/e/1FAIpQLSeLDAXhZZa-JwwmCYoi_npwZsAjrjw-2qnrKX4HX_iTh7XU0w/formResponse", {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: `entry.772390400=${encodeURIComponent(choice)}`
+      });
+
+      document.getElementById("slide2").classList.remove("active");
+      document.getElementById("slide3").classList.add("active");
+      launchHearts();
+      startCountdown();
+    }
+
+    function startCountdown() {
+      const target = new Date("March 7, 2026 18:00:00").getTime();
+      const el = document.getElementById("countdown");
+
+      setInterval(() => {
+        const now = new Date().getTime();
+        const diff = target - now;
+
+        if (diff <= 0) {
+          el.innerHTML = "Det er Valentine 💘";
+          return;
+        }
+
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / (1000 * 60)) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+
+        el.innerHTML = `⏳ ${d}d ${h}t ${m}m ${s}s`;
+      }, 1000);
+    }
+  </script>
+
+</body>
+</html>
+
